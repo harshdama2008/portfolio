@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fdfbf8, #1c1613);
+  --surface: light-dark(#ffffff, #28201b);
+  --well: light-dark(#f5efe8, #342a24);
+  --ink: light-dark(#33261e, #f5efe8);
+  --muted: light-dark(#6f5b4e, #c4b3a5);
+  --line: light-dark(#e2d5c8, #4d3f36);
+  --accent: light-dark(#7d5a44, #d3b496);
+  --btn: light-dark(#5c4030, #e3cdb8);
+  --btn-ink: light-dark(#ffffff, #2a1f19);
+  --glow: light-dark(rgb(222 200 172 / 0.45), rgb(226 200 168 / 0.17));
+  --wood: light-dark(#c4a78c, #6a5243);
+  --wood-edge: light-dark(#a3856b, #46352b);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-pixel: var(--font-pixelify), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+  .section-title {
+    @apply font-pixel text-3xl font-semibold sm:text-4xl;
+  }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 font-bold transition-transform sm:px-5 hover:-translate-y-0.5;
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 py-2.5 sm:px-5 font-bold hover:border-accent;
+  }
+  .icon-link {
+    @apply flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface py-2 text-ink transition-colors hover:border-accent hover:text-accent;
+  }
+}
+
+/* The footer is a dark cinema in both themes. */
+.cinema {
+  color-scheme: dark;
+  --accent: #d3b496;
+  background: #17110e;
+  color: #f5efe8;
+}
+.cinema .icon-link {
+  background: transparent;
+  border-color: #4d3f36;
+  color: #f5efe8;
+}
+.cinema .icon-link:hover {
+  border-color: #d3b496;
+  color: #d3b496;
+}
+.cinema :focus-visible {
+  outline-color: #d3b496;
+}
+
+.lamp-glow {
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+.counter {
+  background: var(--wood);
+  border-bottom: 4px solid var(--wood-edge);
+}
+
+.loading-bar {
+  height: 0.75rem;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--well);
+}
+.loading-bar::before {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-bar::before {
+    animation: load 3.5s steps(24) infinite;
+  }
+  .steam {
+    animation: drift 4s ease-in-out infinite alternate;
+  }
+  .floaty {
+    animation: float 7s ease-in-out infinite alternate;
+  }
+  .twinkle {
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  .cat-z {
+    animation: snooze 3s steps(3) infinite;
+  }
+  .credits[data-state="waiting"] {
+    transform: translateY(100%);
+  }
+  .credits[data-state="rolling"] {
+    animation: roll 5s linear;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+  to {
+    transform: translateY(5px) rotate(5deg);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(2px);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateY(-3px);
+    opacity: 0.75;
+  }
+}
+@keyframes snooze {
+  from {
+    transform: translate(0, 1px);
+    opacity: 1;
+  }
+  to {
+    transform: translate(2px, -2px);
+    opacity: 0.2;
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
