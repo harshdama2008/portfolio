@@ -3,7 +3,7 @@ export const site = {
   tagline:
     "I build full-stack products that touch the real world, and make sure they don't break when it matters.",
   status:
-    "CS @ Virginia Tech, graduating Dec 2028. Looking for Summer 2027 SWE internships.",
+    "CS @ Virginia Tech. Looking for Summer 2027 SWE internships.",
   email: "harshyogeshdama@gmail.com",
 };
 
