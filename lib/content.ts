@@ -80,7 +80,7 @@ export const inProgress = [
   },
   {
     name: "HokieHub",
-    stack: [],
+    stack: ["Python", "Django", "SQLite", "Apify Zillow API", "Google Maps API"],
     label: "In progress",
     text: "A housing platform for VT students, with BITS at Virginia Tech. I lead the middleware team.",
   },
