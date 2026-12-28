@@ -73,10 +73,10 @@ export const inProgress = [
     text: "Co-founding a smart lock startup. Building the cross-platform app that pairs over Bluetooth Low Energy with the lock, plus the token scripts that authenticate encrypted communication.",
   },
   {
-    name: "GoCoder Daily",
-    stack: [],
-    label: "Coming soon",
-    text: "A daily coding puzzle for CS students, like Wordle for recruiting. Every answer is verified by running the code.",
+    name: "GiftSwipe AI",
+    stack: ["Next.js", "TypeScript", "Supabase", "Gemini", "Serper"],
+    label: "In progress",
+    text: "Describe someone the way you'd describe them to a friend, and swipe through a deck of real gift ideas that fit them. Gemini only handles the language: every idea has to quote words from your description, and code checks the quotes are real. Real products come from Google Shopping, and code does the filtering and Match % scoring. Saved gifts get calendar or email reminders, and the reminder sender never double-sends.",
   },
   {
     name: "HokieHub",
