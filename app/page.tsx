@@ -8,7 +8,7 @@ import { PixelArt } from "@/components/pixel-art";
 import { Floaty, SpaceMargins } from "@/components/space";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { experience, inProgress, projects, site, type Project } from "@/lib/content";
-import { cup, cupPalette, lamp, lampPalette } from "@/lib/pixels";
+import { catBack, catCoats, cup, cupPalette, lamp, lampPalette } from "@/lib/pixels";
 
 export default function Home() {
   return (
@@ -35,10 +35,25 @@ export default function Home() {
           <Floaty sprite="ufo" className="right-[6%] top-24 w-14 sm:right-[14%] sm:w-20" delay={4} />
           <Floaty sprite="star" className="right-[8%] top-48 w-3" delay={1} />
           <Credits />
+          <Audience />
           <IconLinks label="Footer links" className="mx-auto max-w-md" />
         </div>
       </footer>
     </>
+  );
+}
+
+/** Three cats with their backs to us, watching the credits roll. */
+function Audience() {
+  return (
+    <div
+      aria-hidden="true"
+      className="mx-auto mb-6 flex max-w-md items-end justify-center gap-6 border-b-4 border-[#4d3f36]"
+    >
+      <PixelArt rows={catBack} palette={catCoats.gray} className="w-11" />
+      <PixelArt rows={catBack} palette={catCoats.orange} className="w-14" />
+      <PixelArt rows={catBack} palette={catCoats.cream} className="w-11" />
+    </div>
   );
 }
 
@@ -77,7 +92,13 @@ function Hero() {
         <Floaty sprite="planet" className="bottom-3 left-6 w-16 sm:bottom-auto sm:left-auto sm:right-[28%] sm:top-48 sm:w-24 sm:max-lg:hidden" />
         <Floaty sprite="star" className="bottom-10 left-[30%] w-3 sm:bottom-auto sm:left-auto sm:right-[25%] sm:top-20 sm:w-4" delay={1} />
         <Floaty sprite="rocket" className="bottom-2 left-[46%] w-9 sm:bottom-auto sm:left-auto sm:right-8 sm:top-36 sm:w-14" delay={3} />
-        <Floaty sprite="star" className="bottom-4 left-[64%] w-2.5 sm:bottom-24 sm:left-auto sm:right-6 sm:w-4" delay={2} />
+        <Floaty sprite="star" className="bottom-4 left-[64%] w-2.5 max-sm:hidden sm:bottom-24 sm:left-auto sm:right-6 sm:w-4" delay={2} />
+        <Cat
+          pose="sit"
+          coat="gray"
+          label="A gray tabby cat sitting on the counter by the coffee"
+          className="absolute bottom-0 right-28 w-14 sm:right-[calc(12%+9rem)] sm:w-12 lg:w-24"
+        />
         <CoffeeCup />
       </div>
       <div aria-hidden="true" className="counter h-4" />
@@ -107,7 +128,10 @@ function Projects() {
           Projects
         </h2>
         {/* The cat sleeps on the top edge of the first save file. */}
-        <Cat className="mr-4 w-32 shrink-0 sm:mr-10 sm:w-44" />
+        <Cat
+          label="A small orange tabby cat napping on the projects"
+          className="mr-4 w-32 shrink-0 sm:mr-10 sm:w-44"
+        />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         {projects.map((project, i) => (
@@ -176,7 +200,13 @@ function InProgress() {
       <h2 id="wip-title" className="section-title">
         Currently working on
       </h2>
-      <div className="mt-5 grid gap-4 md:grid-cols-3">
+      <div className="relative mt-5 grid gap-4 md:grid-cols-3">
+        <Cat
+          pose="peek"
+          coat="tuxedo"
+          label="A tuxedo cat dozing on top of a project card"
+          className="absolute bottom-full left-[54%] hidden w-24 md:block"
+        />
         {inProgress.map(({ name, stack, label, text }) => (
           <article key={name} className="rounded-2xl border-2 border-dashed border-line bg-surface p-4">
             <p className="text-sm font-bold text-accent">{label}</p>
@@ -194,12 +224,19 @@ function InProgress() {
 function Experience() {
   return (
     <section aria-labelledby="experience-title" className="section relative pt-16 sm:pt-24">
-      <Floaty sprite="asteroid" className="right-10 top-14 w-11 sm:right-20 sm:top-20 sm:w-14" delay={1} />
-      <Floaty sprite="coin" className="right-28 top-5 w-6 sm:right-48 sm:top-24 sm:w-8" delay={4} />
-      <h2 id="experience-title" className="section-title">
-        Experience
-      </h2>
-      <ul className="mt-5 divide-y divide-line border-y border-line">
+      <Floaty sprite="asteroid" className="right-44 top-6 w-9 sm:right-80 sm:top-20 sm:w-14" delay={1} />
+      <Floaty sprite="coin" className="right-10 top-4 w-6 sm:right-16 sm:top-8 sm:w-8" delay={4} />
+      <div className="flex items-end justify-between gap-4">
+        <h2 id="experience-title" className="section-title pb-5">
+          Experience
+        </h2>
+        <Cat
+          coat="cream"
+          label="A cream cat napping on the experience list"
+          className="mr-4 w-28 shrink-0 sm:mr-24 sm:w-36"
+        />
+      </div>
+      <ul className="divide-y divide-line border-y border-line">
         {experience.map(({ org, role, dates, text }) => (
           <li key={org} className="gap-6 py-4 sm:grid sm:grid-cols-[11rem_1fr]">
             <p className="text-sm text-muted sm:pt-0.5">{dates}</p>

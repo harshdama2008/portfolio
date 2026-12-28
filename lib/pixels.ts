@@ -45,6 +45,14 @@ export const catPalette: Palette = {
   p: "#f2a08c", // nose and inner ears
 };
 
+/** Same keys as catPalette, so every coat works with every cat sprite. */
+export const catCoats = {
+  orange: catPalette,
+  gray: { O: "#3d434d", o: "#98a2b0", d: "#727d8c", m: "#565f6d", c: "#f1f4f7", p: "#e8a3a0" },
+  tuxedo: { O: "#211d26", o: "#575060", d: "#4a4452", m: "#4a4452", c: "#ffffff", p: "#f0a5a5" },
+  cream: { O: "#7a5a43", o: "#f3dfc1", d: "#d9b48a", m: "#c0946a", c: "#fffaf0", p: "#f2a08c" },
+} satisfies Record<string, Palette>;
+
 /** Head: 15 x 12, with the tabby "M" across the forehead. */
 export const catHead = [
   "..O.........O..",
@@ -77,6 +85,37 @@ export const catBody = [
 
 /** Chest and front paws, seen only once the head lifts. Drawn at (2, 11). */
 export const catPaws = ["OooooooooooO", "OccoOccoOooO", "OOOOOOOOOOOO"];
+
+/** Upright body with the tail curling up beside it: 19 x 10, drawn at (0, 12). */
+export const catSitting = [
+  "..OoocccccooO......",
+  "..OoocccccooO..OO..",
+  ".OooocccccoooO.OoO.",
+  ".OdooocccooodO.OdO.",
+  ".OddoooooooddO.OoO.",
+  "OooooooooooooOOOdO.",
+  "OodooOoooOoodoOooO.",
+  "OoodoOoooOodooOoO..",
+  "OoccoOoooOoccoOO...",
+  "OOOOOOOOOOOOOOO....",
+];
+
+/** Seen from behind, watching the credits: 11 x 13. */
+export const catBack = [
+  ".O.......O.",
+  "OoO.....OoO",
+  "OooOOOOOooO",
+  "OoodododooO",
+  "OoodododooO",
+  "OoooooooooO",
+  ".OoooooooO.",
+  "..OOOOOOO..",
+  "..OoodooO..",
+  ".OoodddooO.",
+  "OoooodooooO",
+  "OooodddoooO",
+  "OoooooooooO",
+];
 
 export const cupPalette: Palette = {
   O: "#5c4030",
